@@ -1,0 +1,433 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.page {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.page.active {
+    display: block;
+}
+
+/* Login Page */
+#login-page {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#login-page.active {
+    display: flex;
+}
+
+.main-title {
+    font-size: 3rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 40px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    animation: titlePulse 2s infinite;
+}
+
+@keyframes titlePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.login-form {
+    width: 90%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.login-input {
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    background: rgba(255,255,255,0.9);
+}
+
+.login-btn {
+    padding: 15px;
+    background: gold;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.login-btn:hover {
+    transform: scale(1.05);
+}
+
+.idg-info {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.back-btn, .stats-btn {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.back-btn:hover, .stats-btn:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+.header-title {
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+/* Patterns Grid */
+.patterns-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+    padding: 10px;
+}
+
+.pattern-card {
+    background: rgba(255,255,255,0.1);
+    border: 2px solid gold;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.pattern-card:hover {
+    background: rgba(255,215,0,0.3);
+    transform: scale(1.05);
+}
+
+.pattern-card.selected {
+    background: gold;
+    color: black;
+}
+
+/* Board Page */
+.game-info {
+    font-size: 1.3rem;
+    background: rgba(0,0,0,0.3);
+    padding: 10px 20px;
+    border-radius: 20px;
+}
+
+.game-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.game-controls select {
+    padding: 8px;
+    border-radius: 5px;
+    border: 2px solid gold;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.boards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 10px;
+    padding: 20px;
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+}
+
+.board-number {
+    aspect-ratio: 1;
+    background: rgba(255,255,255,0.1);
+    border: 2px solid gold;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.board-number:hover {
+    background: rgba(255,215,0,0.3);
+    transform: scale(1.1);
+}
+
+.board-number.selected {
+    background: gold;
+    color: black;
+}
+
+.board-number.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.start-game-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 15px 30px;
+    background: gold;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: transform 0.2s;
+}
+
+.start-game-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Game Page */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.game-status {
+    display: flex;
+    gap: 20px;
+    font-size: 1.3rem;
+}
+
+#last-called {
+    color: gold;
+    font-weight: bold;
+}
+
+.play-btn {
+    padding: 10px 20px;
+    background: #4CAF50;
+    border: none;
+    border-radius: 20px;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.play-btn.stopped {
+    background: #f44336;
+}
+
+.bingo-board {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.letter-row {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 10px;
+    align-items: center;
+}
+
+.letter-cell {
+    height: 60px;
+    background: gold;
+    color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.letter-cell:hover {
+    transform: scale(1.1);
+}
+
+.numbers-row {
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+    gap: 5px;
+}
+
+.number-btn {
+    aspect-ratio: 1;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: all 0.3s;
+}
+
+.number-btn.called {
+    background: gold;
+    color: black;
+    transform: scale(1.1);
+    border-color: orange;
+}
+
+.board-check {
+    display: flex;
+    gap: 10px;
+    padding: 20px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.board-check input {
+    flex: 1;
+    padding: 15px;
+    border: 2px solid gold;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    font-size: 1.2rem;
+}
+
+.board-check button {
+    padding: 15px 30px;
+    background: gold;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.board-check button:hover {
+    transform: scale(1.05);
+}
+
+/* Winner Overlay */
+.winner-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.95);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.winner-overlay.active {
+    display: flex;
+}
+
+.winner-content {
+    text-align: center;
+    max-width: 600px;
+    width: 90%;
+}
+
+#winner-message {
+    font-size: 3rem;
+    color: gold;
+    margin-bottom: 30px;
+    animation: winnerPulse 2s infinite;
+}
+
+@keyframes winnerPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.winner-board {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 15px;
+    border: 4px solid gold;
+}
+
+/* Notification */
+.notification {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 20px 40px;
+    background: rgba(0,0,0,0.9);
+    border: 3px solid gold;
+    border-radius: 15px;
+    color: gold;
+    font-size: 2rem;
+    font-weight: bold;
+    z-index: 2000;
+    animation: notificationFade 3s forwards;
+}
+
+@keyframes notificationFade {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+    20% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+}

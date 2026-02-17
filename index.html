@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>መርከብ ጃምቦ ሀውስና ቢንጎ ጨዋታ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Audio Elements (Preloaded) -->
+    <div id="audio-container" style="display: none;"></div>
+
+    <!-- Pages -->
+    <div id="login-page" class="page active">
+        <div class="main-title">መርከብ ጃምቦ ሀውስና ቢንጎ ጨዋታ</div>
+        <div class="login-form">
+            <input type="text" id="username" class="login-input" placeholder="የተጠቃሚ ስም" autocomplete="off">
+            <input type="password" id="password" class="login-input" placeholder="የይለፍ ቃል" autocomplete="off">
+            <button class="login-btn" onclick="handleLogin()">ቀጥል →</button>
+        </div>
+        <div class="idg-info">Insight Digital Group (IDG) | 0951345346</div>
+    </div>
+
+    <div id="pattern-page" class="page">
+        <div class="header">
+            <button class="back-btn" onclick="goToPage('login-page')">←</button>
+            <h2 class="header-title">የድል ቅርጽ ምረጥ</h2>
+            <button class="stats-btn" onclick="openStats()">📊</button>
+        </div>
+        <div class="patterns-grid" id="patterns-grid"></div>
+    </div>
+
+    <div id="board-page" class="page">
+        <div class="header">
+            <button class="back-btn" onclick="goToPage('pattern-page')">←</button>
+            <div class="game-info">
+                <span id="selected-count">0</span> ካርቴላዎች
+            </div>
+            <div class="game-controls">
+                <select id="game-value" onchange="updateGameValue()">
+                    <option value="100">100 ብር</option>
+                    <option value="200">200 ብር</option>
+                    <option value="500">500 ብር</option>
+                    <option value="1000">1000 ብር</option>
+                </select>
+                <select id="rounds" onchange="updateRounds()">
+                    <option value="4">4 ዙሮች</option>
+                    <option value="6">6 ዙሮች</option>
+                    <option value="8">8 ዙሮች</option>
+                </select>
+            </div>
+        </div>
+        <div class="boards-container" id="boards-grid"></div>
+        <button class="start-game-btn" onclick="startGame()">ጨዋታ ጀምር 🎮</button>
+    </div>
+
+    <div id="game-page" class="page">
+        <div class="game-header">
+            <button class="back-btn" onclick="goToPage('board-page')">←</button>
+            <div class="game-status">
+                <span id="last-called">-</span>
+                <span id="remaining-count">75</span>
+            </div>
+            <button id="play-stop-btn" class="play-btn" onclick="toggleGamePlay()">▶ ጀምር</button>
+        </div>
+        
+        <div class="bingo-board">
+            <div class="letter-row">
+                <div class="letter-cell" onclick="callLetter('B')">B</div>
+                <div class="numbers-row" id="B-row"></div>
+            </div>
+            <div class="letter-row">
+                <div class="letter-cell" onclick="callLetter('I')">I</div>
+                <div class="numbers-row" id="I-row"></div>
+            </div>
+            <div class="letter-row">
+                <div class="letter-cell" onclick="callLetter('N')">N</div>
+                <div class="numbers-row" id="N-row"></div>
+            </div>
+            <div class="letter-row">
+                <div class="letter-cell" onclick="callLetter('G')">G</div>
+                <div class="numbers-row" id="G-row"></div>
+            </div>
+            <div class="letter-row">
+                <div class="letter-cell" onclick="callLetter('O')">O</div>
+                <div class="numbers-row" id="O-row"></div>
+            </div>
+        </div>
+
+        <div class="board-check">
+            <input type="number" id="board-check" placeholder="ካርቴላ ቁጥር">
+            <button onclick="checkWinner()">አሸናፊ መርምር ✓</button>
+        </div>
+    </div>
+
+    <div id="winner-display" class="winner-overlay">
+        <div class="winner-content">
+            <h2 id="winner-message"></h2>
+            <div class="winner-board" id="winner-board"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
